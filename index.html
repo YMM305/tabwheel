@@ -4,220 +4,233 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Tabwheel: tab rotator for dashboards and TV screens</title>
-    <meta name="description" content="Tabwheel is a browser extension that switches between tabs by itself on dashboards, wallboards and office TVs. Built to keep running for weeks. No access to your pages." />
+    <meta name="description" content="Tabwheel is a browser extension that switches the dashboards on your office TV by itself. Built to keep running all week. No access to your pages." />
     <meta property="og:title" content="Tabwheel: tab rotator for dashboards and TV screens" />
-    <meta property="og:description" content="Switches browser tabs by itself on wallboards and office TVs, and keeps going for weeks." />
+    <meta property="og:description" content="Switches the dashboards on your office TV by itself, and keeps going all week." />
     <meta property="og:image" content="assets/share.png" />
     <meta property="og:type" content="website" />
     <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+    <link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="site.css" />
   </head>
   <body>
-    <header class="wrap top">
-      <a class="brand" href="./"><img src="assets/icon.svg" alt="" width="34" height="34" />Tabwheel</a>
-      <nav>
-        <a href="#features">Features</a>
-        <a href="#pricing">Pricing</a>
-        <a href="#questions">Questions</a>
-      </nav>
-      <span class="button soon">Coming soon</span>
-    </header>
+    <div class="wall">
+      <header class="wrap top">
+        <a class="brand" href="./"><img src="assets/icon.svg" alt="" width="36" height="36" />Tabwheel</a>
+        <nav>
+          <a href="#free">What it does</a>
+          <a href="#prices">Prices</a>
+          <a href="#questions">Questions</a>
+        </nav>
+        
+      </header>
 
-    <main>
       <section class="hero">
         <div class="wrap">
-          <div class="copy">
-            <h1>Your dashboards, on rotation.</h1>
-            <p class="lead">Tabwheel is a browser extension that switches between tabs by itself, so wallboards and office TVs keep showing what matters. It is built to keep going for weeks.</p>
-            <div class="actions">
-              <span class="button large soon">Coming soon to the Chrome Web Store</span>
-              <a href="#pricing">See what Pro adds</a>
+          <div class="hero-copy">
+            <h1>Switches the dashboards on your office TV. All week, by itself.</h1>
+            <div class="hero-side">
+              <p>Tabwheel is a small Chrome extension. It shows each tab for the time you set, then moves to the next, and it does not ask to read your pages.</p>
+              <span class="later">Coming soon to the Chrome Web Store</span>
             </div>
-            <p class="fine">Free to use. No account. No access to your pages.</p>
           </div>
-          <img class="shot" src="assets/ui-popup.png" width="320" height="401" alt="The Tabwheel window: choose what to rotate, set the seconds per tab, and press start. It shows which tab is on screen and when the next one comes." />
+
+          <figure class="tv">
+            <div class="tv-set">
+              <video id="demo" autoplay muted loop playsinline controls preload="metadata" poster="assets/demo-poster.jpg" width="1280" height="720" aria-label="Screen recording: the Tabwheel button is clicked, Start is pressed, and four dashboard tabs take turns every four seconds.">
+                <source src="assets/demo.mp4" type="video/mp4" />
+                <source src="assets/demo.webm" type="video/webm" />
+              </video>
+            </div>
+          </figure>
+        </div>
+      </section>
+    </div>
+
+    <main>
+      <section class="paper band after-tv">
+        <div class="wrap">
+          <p class="caption soft">A real screen recording, not an animation: four dashboards, four seconds each.</p>
+          <ol class="steps">
+            <li>
+              <h3>Open your dashboards</h3>
+              <p>Each one in its own tab, the way you already do.</p>
+            </li>
+            <li>
+              <h3>Click Tabwheel, press Start</h3>
+              <p>Set how many seconds a tab stays on screen. Thirty is the usual choice.</p>
+            </li>
+            <li>
+              <h3>Leave the room</h3>
+              <p>The tabs take turns until you stop them. Pick one by hand and the rotation carries on from there.</p>
+            </li>
+          </ol>
         </div>
       </section>
 
-      <section class="band">
+      <section class="paper band" id="why">
         <div class="wrap">
-          <div class="section-head">
-            <h2>Running in under a minute</h2>
-          </div>
-          <div class="grid steps">
-            <div class="card">
-              <h3>Open your pages</h3>
-              <p>Open each dashboard in its own tab, the way you already do.</p>
+          <h2 class="measure">Most tab rotators stop after 30 seconds. This one was built for that.</h2>
+          <p class="measure soft lede">Chrome puts an extension's background script to sleep after 30 seconds without activity, and its timer goes with it. Set a simple rotator to 35 seconds and the first switch never comes.</p>
+
+          <div class="clock" role="img" aria-label="Chart of two minutes. A simple timer runs for 30 seconds, is put to sleep, and misses its switch at 35 seconds. Tabwheel switches at 35, 70 and 105 seconds.">
+            <div class="track">
+              <p class="track-name">A timer written the simple way</p>
+              <div class="rail">
+                <span class="run dies"></span>
+                <span class="missed" style="inset-inline-start: 29.17%"></span>
+              </div>
+              <p class="track-note soft">Asleep at 0:30. The switch due at 0:35 is missed, and so is every one after it.</p>
             </div>
-            <div class="card">
-              <h3>Press start</h3>
-              <p>Click the Tabwheel button, set how many seconds each tab stays on screen, and start.</p>
+            <div class="track">
+              <p class="track-name">Tabwheel</p>
+              <div class="rail">
+                <span class="run lives"></span>
+                <span class="mark" style="inset-inline-start: 29.17%"></span>
+                <span class="mark" style="inset-inline-start: 58.33%"></span>
+                <span class="mark" style="inset-inline-start: 87.5%"></span>
+              </div>
+              <p class="track-note soft">Switches at 0:35, 1:10 and 1:45 in our test, with nothing else keeping the extension awake. If Chrome stops it anyway, it restarts itself within about half a minute.</p>
             </div>
-            <div class="card">
-              <h3>Walk away</h3>
-              <p>The tabs take turns until you stop them. Pick a tab by hand and the rotation carries on from there.</p>
+            <div class="scale soft" aria-hidden="true">
+              <span style="inset-inline-start: 0">0:00</span>
+              <span style="inset-inline-start: 25%">0:30</span>
+              <span style="inset-inline-start: 50%">1:00</span>
+              <span style="inset-inline-start: 75%">1:30</span>
+              <span style="inset-inline-start: 100%">2:00</span>
             </div>
           </div>
         </div>
       </section>
 
-      <section id="features">
+      <section class="paper band" id="free">
         <div class="wrap">
-          <div class="section-head">
-            <h2>What it does</h2>
-            <p class="lead">Everything in this list is free.</p>
-          </div>
-          <div class="grid three">
-            <div class="card">
-              <h3>Rotates any window</h3>
-              <p>Start it on the tabs you have open. Add or close tabs while it runs and it adapts.</p>
+          <h2>What it does, free</h2>
+          <dl class="facts">
+            <div>
+              <dt>Rotates any window</dt>
+              <dd>Start it on the tabs you have open. Add or close tabs while it runs and it adapts.</dd>
             </div>
-            <div class="card">
-              <h3>A time for every page</h3>
-              <p>Give the busy dashboard 45 seconds and the calendar 15. Each page in a playlist keeps its own time.</p>
+            <div>
+              <dt>Gives every page its own time</dt>
+              <dd>Forty-five seconds for the busy dashboard, fifteen for the calendar.</dd>
             </div>
-            <div class="card">
-              <h3>Refreshes out of sight</h3>
-              <p>A page reloads after it leaves the screen, so viewers see fresh numbers and never a loading page.</p>
+            <div>
+              <dt>Refreshes pages out of sight</dt>
+              <dd>A page reloads after it leaves the screen, so viewers see fresh numbers and never a loading page.</dd>
             </div>
-            <div class="card">
-              <h3>Leaves your tabs alone</h3>
-              <p>A playlist opens in a window of its own. Nothing you already have open is closed or replaced.</p>
+            <div>
+              <dt>Leaves your own tabs alone</dt>
+              <dd>A playlist opens in a window of its own. Nothing you already have open is closed or replaced.</dd>
             </div>
-            <div class="card">
-              <h3>Pauses when someone is there</h3>
-              <p>Optionally hold still while the mouse or keyboard is in use, and carry on when the computer is left alone.</p>
+            <div>
+              <dt>Waits while someone is at the keyboard</dt>
+              <dd>If you turn this on, it holds still during mouse or keyboard use and carries on afterwards.</dd>
             </div>
-            <div class="card">
-              <h3>Six languages</h3>
-              <p>English, Español, Português, Deutsch, Français and العربية, including right-to-left layout.</p>
+            <div>
+              <dt>Speaks six languages</dt>
+              <dd>English, Español, Português, Deutsch, Français and العربية, including right-to-left layout.</dd>
             </div>
-          </div>
+          </dl>
         </div>
       </section>
 
-      <section class="split band">
-        <div class="wrap">
-          <div class="copy">
-            <h2>A playlist for every screen</h2>
-            <p class="lead">List the pages a screen should show. Each one gets its own time, zoom and refresh setting, and you reorder them with one click.</p>
-            <ul class="checks">
-              <li>Web pages and addresses on your local network</li>
-              <li>Add all the tabs you have open in one step</li>
-            </ul>
+      <section class="wall-deep band">
+        <div class="wrap split">
+          <div class="words">
+            <h2>One playlist per screen</h2>
+            <p>List the pages a screen should show. Each gets its own seconds, zoom and refresh setting. Addresses on your local network work too.</p>
+            <p class="soft">One playlist is free. More playlists and zoom are part of Pro.</p>
           </div>
           <img class="shot" src="assets/ui-playlists.png" width="780" height="485" alt="The playlist editor with four pages, each with its own seconds, zoom and refresh setting." />
         </div>
       </section>
 
-      <section class="split reverse">
-        <div class="wrap">
-          <div class="copy">
-            <h2>Made for screens nobody watches</h2>
-            <p class="lead">Tabwheel Pro is for the TV on the wall: it starts with the browser, keeps the display awake, and rests outside working hours.</p>
-            <ul class="checks">
+      <section class="paper band">
+        <div class="wrap split flip">
+          <div class="words">
+            <h2>For the screen nobody sits at</h2>
+            <p>Tabwheel Pro is for the TV on the wall. After a power cut or a restart it starts again without anyone walking over.</p>
+            <ul class="ticks">
               <li>Starts rotating when the browser opens</li>
-              <li>Full screen while rotating</li>
-              <li>Active days and hours</li>
+              <li>Goes full screen and keeps the display awake</li>
+              <li>Rests outside the days and hours you choose</li>
             </ul>
           </div>
-          <img class="shot" src="assets/ui-unattended.png" width="780" height="445" alt="The settings for unattended screens: start with the browser, full screen, keep the display awake, and active hours from Monday to Friday." />
+          <img class="shot" src="assets/ui-unattended.png" width="780" height="445" alt="Settings for unattended screens: start with the browser, full screen, keep the display awake, and active hours from Monday to Friday." />
         </div>
       </section>
 
-      <section class="band">
+      <section class="wall band" id="privacy">
         <div class="wrap">
-          <div class="section-head">
-            <h2>Why it keeps running</h2>
-            <p class="lead">Chrome puts an extension's background script to sleep after 30 seconds without activity. That is why many tab rotators stop working with longer intervals, or after a few hours.</p>
-          </div>
-          <div class="grid">
-            <div class="card">
-              <h3>Built around the limit</h3>
-              <p>Tabwheel keeps its timer alive while a rotation runs, and saves where it is after every switch.</p>
+          <h2 class="measure">What Chrome asks before installing it: nothing.</h2>
+          <p class="measure soft lede">Many extensions of this kind need permission to read and change every site you visit. Tabwheel only switches tabs, so it asks for none. It has no account, no tracking, and your settings stay on your device.</p>
+          <div class="dialogs">
+            <div>
+              <p class="dialog-label">A typical tab rotator</p>
+              <div class="dialog">
+                <strong>Add "Tab rotator"?</strong>
+                <p>It can:</p>
+                <ul>
+                  <li>Read and change all your data on all websites</li>
+                </ul>
+                <div class="buttons"><span>Add extension</span><span>Cancel</span></div>
+              </div>
             </div>
-            <div class="card">
-              <h3>Recovers by itself</h3>
-              <p>If the browser stops it anyway, a second timer wakes it and the rotation carries on, in our tests within about half a minute.</p>
-            </div>
-            <div class="card">
-              <h3>Tested in a real browser</h3>
-              <p>Every release is checked automatically in Chrome's engine, including a 35-second rotation with nothing else keeping the extension awake.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="privacy" class="split">
-        <div class="wrap">
-          <div class="copy">
-            <h2>No access to your pages</h2>
-            <p class="lead">Tabwheel installs without permission to read websites or your browsing history. Many extensions of this kind ask for access to all your data on all websites. This one does not need it.</p>
-          </div>
-          <ul class="checks">
-            <li>No account and no sign-up</li>
-            <li>No analytics, advertising or tracking</li>
-            <li>Your settings stay on your device</li>
-            <li>Only a Pro license key, if you enter one, is checked with the payment provider</li>
-          </ul>
-        </div>
-      </section>
-
-      <section id="pricing" class="band">
-        <div class="wrap">
-          <div class="section-head">
-            <h2>Pricing</h2>
-            <p class="lead">Free for everyday use. One payment for screens that run unattended.</p>
-          </div>
-          <div class="plans">
-            <div class="plan">
-              <h3>Free</h3>
-              <p class="price">$0</p>
-              <ul class="checks">
-                <li>Rotate the tabs of any window</li>
-                <li>One playlist, with a time for every page</li>
-                <li>Refresh each page after it has been shown</li>
-                <li>Pause while someone uses the computer</li>
-                <li>Keyboard shortcut to start and stop</li>
-              </ul>
-              <span class="button soon">Coming soon</span>
-            </div>
-            <div class="plan featured">
-              <h3>Pro</h3>
-              <p class="price">$29 <small>once, for up to 5 screens</small></p>
-              <ul class="checks">
-                <li>Everything in Free</li>
-                <li>Start rotating when the browser opens</li>
-                <li>Full screen while rotating</li>
-                <li>Keep the display awake</li>
-                <li>Active hours: only on the days and at the times you choose</li>
-                <li>Several playlists, and zoom for each page</li>
-                <li>Export and import settings to set up more screens</li>
-              </ul>
-              <span class="button soon">On sale soon</span>
-              <p class="fine">Try every Pro option free for 14 days inside the extension. No card needed. Payment is handled by Polar, our reseller, by card, Apple Pay or Google Pay.</p>
+            <div>
+              <p class="dialog-label">Tabwheel</p>
+              <div class="dialog">
+                <strong>Add "Tabwheel"?</strong>
+                <div class="buttons"><span>Add extension</span><span>Cancel</span></div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section id="questions">
+      <section class="paper band" id="prices">
         <div class="wrap">
-          <div class="section-head">
-            <h2>Questions</h2>
+          <h2>Prices</h2>
+          <p class="measure soft lede">Free for everyday use. One payment for screens that run by themselves.</p>
+          <table class="prices">
+            <thead>
+              <tr>
+                <td></td>
+                <th scope="col">Free<small>$0</small></th>
+                <th scope="col" class="pro">Pro<small>$29 once, for up to 5 screens</small></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Rotate the tabs of any window</th><td>Yes</td><td class="pro">Yes</td></tr>
+              <tr><th scope="row">A time for every page</th><td>Yes</td><td class="pro">Yes</td></tr>
+              <tr><th scope="row">Refresh pages after each showing</th><td>Yes</td><td class="pro">Yes</td></tr>
+              <tr><th scope="row">Keyboard shortcut to start and stop</th><td>Yes</td><td class="pro">Yes</td></tr>
+              <tr><th scope="row">Playlists</th><td>1</td><td class="pro">As many as you need</td></tr>
+              <tr><th scope="row">Start when the browser opens</th><td></td><td class="pro">Yes</td></tr>
+              <tr><th scope="row">Full screen and keep the display awake</th><td></td><td class="pro">Yes</td></tr>
+              <tr><th scope="row">Active days and hours</th><td></td><td class="pro">Yes</td></tr>
+              <tr><th scope="row">Zoom for each page</th><td></td><td class="pro">Yes</td></tr>
+              <tr><th scope="row">Export and import settings</th><td></td><td class="pro">Yes</td></tr>
+            </tbody>
+          </table>
+          <div class="buy">
+            <span class="later">Pro goes on sale soon</span>
+            <p class="soft">Every Pro option is free to try for 14 days inside the extension, no card needed. Payment is handled by Polar, our reseller: card, Apple Pay or Google Pay.</p>
           </div>
-          <div class="faq">
+        </div>
+      </section>
+
+      <section class="wall-deep band" id="questions">
+        <div class="wrap">
+          <h2>Questions</h2>
+          <div class="asked">
             <details>
-              <summary>Will Tabwheel close or change my tabs?</summary>
-              <p>No. It only switches between them. A playlist opens in a new window of its own, and the tabs you already had open stay as they were.</p>
-            </details>
-            <details>
-              <summary>Does it work with intervals longer than 30 seconds?</summary>
-              <p>Yes. That is the case it was built for, and it is part of the automatic tests run on every release.</p>
+              <summary>Will it close or change my tabs?</summary>
+              <p>No. It only switches between them. A playlist opens in a new window, and the tabs you already had open stay as they were.</p>
             </details>
             <details>
               <summary>Does it work in Microsoft Edge?</summary>
-              <p>Edge can install extensions from the Chrome Web Store. Tabwheel is tested in Chrome, and has not been tested in Edge yet.</p>
+              <p>Edge can install extensions from the Chrome Web Store. Tabwheel is tested in Chrome and has not been tested in Edge yet.</p>
             </details>
             <details>
               <summary>What can Tabwheel see?</summary>
@@ -233,7 +246,12 @@
             </details>
             <details>
               <summary>Can I get a refund?</summary>
-              <p>Yes, within 3 days of buying.</p>
+              <p>Yes, within 3 days of buying. Write to <a href="mailto:tabwheel@outlook.com">tabwheel@outlook.com</a> from the address you bought with.</p>
+            </details>
+            
+            <details>
+              <summary>How do I get help?</summary>
+              <p>Write to <a href="mailto:tabwheel@outlook.com">tabwheel@outlook.com</a>.</p>
             </details>
             
           </div>
@@ -241,13 +259,22 @@
       </section>
     </main>
 
-    <footer>
+    <footer class="wall-deep foot">
       <div class="wrap">
         <span class="push">© 2026 YMA Works</span>
         <a href="privacy.html">Privacy</a>
         <a href="terms.html">Terms</a>
-        
+        <a href="mailto:tabwheel@outlook.com">tabwheel@outlook.com</a>
       </div>
     </footer>
+
+    <script>
+      // People who ask their system for less motion get a still picture and a play button.
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const video = document.getElementById('demo');
+        video.removeAttribute('autoplay');
+        video.pause();
+      }
+    </script>
   </body>
 </html>
